@@ -3,7 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>P2P Chat</title>
+<title>P2P Chat · QR kodla WebRTC sohbeti | Cahit Karahan</title>
+<meta name="description" content="İki tarayıcıyı QR kodla veya bağlantı metniyle eşleştir. Hesap açmadan WebRTC üzerinden sohbet et.">
+<meta name="author" content="Cahit Karahan">
+<meta name="theme-color" content="#f8f7f2">
+<link rel="canonical" href="https://theomgdev.github.io/WebRTC-Sunucusuz-Chat/">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="P2P Chat · QR kodla WebRTC sohbeti">
+<meta property="og:description" content="İki tarayıcıyı QR kodla veya bağlantı metniyle eşleştir. Hesap açmadan WebRTC üzerinden sohbet et.">
+<meta property="og:url" content="https://theomgdev.github.io/WebRTC-Sunucusuz-Chat/">
+<meta property="og:image" content="https://theomgdev.github.io/WebRTC-Sunucusuz-Chat/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="P2P Chat · Cahit Karahan’ın iki tarayıcıyı eşleştiren WebRTC sohbeti">
+<meta name="twitter:card" content="summary_large_image">
 <script src="qrcode.min.js"></script>
 <script src="jsQR.js"></script>
 <style>
@@ -11,17 +26,16 @@
 [hidden] { display: none !important; }
 
 :root {
-  --bg:      #0d0f18;
-  --surface: #161929;
-  --surface2:#1e2235;
-  --border:  #252840;
-  --accent:  #7c6fff;
-  --accent2: #4ecdc4;
-  --text:    #e8eaf0;
-  --text2:   #9aa0b8;
-  --muted:   #5a6070;
-  --green:   #22c55e;
-  --red:     #f04a4a;
+  --bg: #f8f7f2;
+  --surface: #fffefa;
+  --surface2: #e9e8e0;
+  --border: #d7d6ce;
+  --accent: #ff4a12;
+  --text: #171715;
+  --text2: #3c3c39;
+  --muted: #50514d;
+  --green: #137443;
+  --red: #af2b12;
 }
 
 body {
@@ -39,12 +53,12 @@ body {
 /* ── Card ── */
 .card {
   width: 100%;
-  max-width: 500px;
+  max-width: 530px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 32px 28px;
-  box-shadow: 0 16px 48px rgba(0,0,0,.5);
+  box-shadow: 0 12px 32px #38362d0b;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -53,14 +67,20 @@ body {
 
 /* ── Typography ── */
 .logo {
-  font-size: 2rem;
-  font-weight: 800;
-  letter-spacing: -.03em;
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 2.25rem;
+  letter-spacing: -.055em;
+  line-height: 1.15;
 }
+
+.logo img { width: 1.24em; }
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--accent); }
+button, input, textarea { font: inherit; min-width: 0; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+::placeholder { color: var(--muted); opacity: 1; }
 
 .tagline {
   font-size: .875rem;
@@ -97,15 +117,15 @@ hr.sep { width: 100%; border: none; border-top: 1px solid var(--border); }
   flex-shrink: 0;
   width: 26px; height: 26px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  background: var(--text);
   color: #fff;
   font-size: .75rem; font-weight: 700;
   display: flex; align-items: center; justify-content: center;
   margin-top: 1px;
 }
 
-.step strong { display: block; font-size: .875rem; margin-bottom: 3px; }
-.step p { font-size: .78rem; color: var(--muted); line-height: 1.55; }
+.step strong { display: block; font-size: .95rem; margin-bottom: 3px; }
+.step p { font-size: .875rem; color: var(--muted); line-height: 1.55; }
 
 /* ── Buttons ── */
 .btn-group { width: 100%; display: flex; flex-direction: column; gap: 10px; }
@@ -118,20 +138,20 @@ button {
   font-size: .95rem; font-weight: 600; cursor: pointer;
   transition: opacity .15s, transform .1s;
 }
-button:hover { opacity: .88; }
+button:hover { box-shadow: inset 0 -3px 0 var(--accent); }
 button:active { transform: scale(.985); }
 button:disabled { opacity: .35; cursor: not-allowed; }
 
-.btn-primary   { background: var(--accent); color: #fff; }
-.btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-primary   { background: var(--text); color: var(--surface); }
+.btn-secondary { background: transparent; border: 1px solid #76766d; color: var(--text); }
 .btn-sm { padding: 10px 16px; font-size: .85rem; border-radius: 10px; }
 
 /* ── Step badge ── */
 .badge {
   display: inline-flex; align-items: center;
-  background: rgba(124,111,255,.12);
-  border: 1px solid rgba(124,111,255,.25);
-  color: var(--accent);
+  background: #ffe9dc;
+  border: 1px solid #ffd0b4;
+  color: #8a2a09;
   font-size: .7rem; font-weight: 700;
   text-transform: uppercase; letter-spacing: .07em;
   padding: 5px 12px; border-radius: 20px;
@@ -156,9 +176,10 @@ button:disabled { opacity: .35; cursor: not-allowed; }
 #qr-box {
   background: #fff;
   padding: 16px; border-radius: 16px;
-  box-shadow: 0 8px 32px rgba(0,0,0,.35);
+  border: 1px solid var(--border); max-width: 100%;
 }
 
+#qr-box img, #qr-box canvas { max-width: 100%; height: auto; }
 .action-row { width: 100%; display: flex; gap: 10px; }
 .action-row button { flex: 1; }
 
@@ -200,10 +221,10 @@ button:disabled { opacity: .35; cursor: not-allowed; }
   background: var(--bg);
   border: 1px solid var(--border); border-radius: 10px;
   padding: 11px 14px;
-  color: var(--text); font-size: .82rem; font-family: monospace;
+  color: var(--text); font-size: 1rem; font-family: monospace;
   outline: none; resize: vertical; min-height: 72px;
 }
-#paste-in:focus { border-color: var(--accent); }
+#paste-in:focus { border-color: var(--text); box-shadow: 0 0 0 1px var(--text); }
 
 .err { width: 100%; color: var(--red); font-size: .82rem; text-align: center; min-height: 1.1em; }
 
@@ -242,10 +263,10 @@ button:disabled { opacity: .35; cursor: not-allowed; }
   border-radius: 16px; font-size: .92rem; line-height: 1.5;
   word-break: break-word;
 }
-.msg.me   { align-self: flex-end; background: var(--accent); border-bottom-right-radius: 4px; }
+.msg.me   { align-self: flex-end; background: var(--text); color: var(--surface); border-bottom-right-radius: 4px; }
 .msg.them { align-self: flex-start; background: var(--surface2); border-bottom-left-radius: 4px; }
 .msg.sys  { align-self: center; color: var(--muted); font-size: .75rem; padding: 3px 0; background: none; }
-.msg-time { font-size: .65rem; opacity: .5; margin-top: 4px; text-align: right; }
+.msg-time { font-size: .72rem; opacity: .8; margin-top: 4px; text-align: right; }
 
 .chat-ftr {
   padding: 12px 16px;
@@ -258,21 +279,30 @@ button:disabled { opacity: .35; cursor: not-allowed; }
 #msg-in {
   flex: 1; background: var(--bg);
   border: 1px solid var(--border); border-radius: 22px;
-  padding: 11px 18px; color: var(--text); font-size: .95rem; outline: none;
+  padding: 11px 18px; color: var(--text); font-size: 1rem; outline: none;
 }
-#msg-in:focus { border-color: var(--accent); }
+#msg-in:focus { border-color: var(--text); box-shadow: 0 0 0 1px var(--text); }
 
 #send-btn {
   width: 44px; height: 44px;
   border-radius: 50%; background: var(--accent);
-  color: #fff; cursor: pointer;
+  color: var(--text); cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0; font-size: 1rem;
 }
 
 @media (min-width: 600px) {
-  body { padding: 48px 24px; }
-  .card { padding: 40px 36px; }
+  body { padding: 24px; }
+  .card { padding: 32px 36px; }
+  .btn-group { flex-direction: row; }
+}
+@media (max-width: 480px) {
+  body { padding: 12px; }
+  .card { padding: 22px 14px; gap: 12px; }
+  .step { gap: 10px; padding: 12px; }
+  .action-row button { padding-inline: 8px; }
+  .aim-box { width: 68%; height: 68%; }
+  .logo { font-size: 2rem; }
 }
 </style>
 </head>
@@ -280,43 +310,37 @@ button:disabled { opacity: .35; cursor: not-allowed; }
 
 <!-- 1. Idle -->
 <div id="s-idle" class="card">
-  <p class="logo">P2P Chat</p>
-  <p class="tagline">Sunucu yok. Kayıt yok. Şifreli.<br>İki cihaz QR kodla doğrudan birbirine bağlanır.</p>
-
+  <h1 class="logo"><img src="mark.svg" alt="">P2P Chat</h1>
+  <p class="tagline">İki tarayıcıyı eşleştir. Hesap açmadan sohbet et.</p>
+  <div class="btn-group">
+    <button id="btn-start" class="btn-primary">Sohbet başlat</button>
+    <button id="btn-join" class="btn-secondary">Sohbete katıl</button>
+  </div>
   <hr class="sep">
-  <p class="section-label">Nasıl çalışır?</p>
-
+  <p class="section-label">Nasıl bağlanırım?</p>
   <div class="steps">
     <div class="step">
-      <div class="step-n">1</div>
-      <div>
-        <strong>Başlatan QR üretir</strong>
-        <p>Offer QR'ı cihazın internet adresini (ICE candidate) içerir. Karşı tarafa gösterir ya da kopyalayıp gönderir.</p>
+      <span class="step-n">1</span>
+      <div><strong>İlk kodu paylaş</strong>
+        <p>Başlatan kişi QR kodu gösterir. Uzaktaysanız bağlantı metnini kopyalayıp gönderebilirsiniz.</p>
       </div>
     </div>
     <div class="step">
-      <div class="step-n">2</div>
-      <div>
-        <strong>Katılan okur, kendi QR'ını üretir</strong>
-        <p>Offer'ı tarar veya yapıştırır. Kendi adresini içeren answer QR'ını üretir, başlatana gösterir.</p>
+      <span class="step-n">2</span>
+      <div><strong>Yanıt kodunu gönder</strong>
+        <p>Katılan kişi ilk kodu tarar veya metni yapıştırır. Ekranda beliren yanıtı başlatan kişiye iletir.</p>
       </div>
     </div>
     <div class="step">
-      <div class="step-n">3</div>
-      <div>
-        <strong>Başlatan answer'ı okur → Bağlandı</strong>
-        <p>İkisi de birbirinin adresini öğrenir. Mesajlar bundan sonra sunucu olmadan doğrudan akar.</p>
+      <span class="step-n">3</span>
+      <div><strong>Sohbeti aç</strong>
+        <p>Başlatan kişi yanıtı tarar veya yapıştırır. Bağlantı kurulunca sohbet iki ekranda da açılır.</p>
       </div>
     </div>
   </div>
-
+  <p class="screen-hint">Kodlar IP adresini içerebilir. Yalnızca güvendiğin kişiyle paylaş. WebRTC gerekirse bir TURN sunucusu üzerinden bağlanır.</p>
   <hr class="sep">
-
-  <div class="btn-group">
-    <button id="btn-start" class="btn-primary">Ben Başlatıyorum</button>
-    <button id="btn-join"  class="btn-secondary">Ben Katılıyorum &nbsp;(QR Tara / Yapıştır)</button>
-  </div>
-  <p class="tagline" style="margin:18px 0 0"><a href="https://theomgdev.github.io/tr/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Cahit Karahan</a> · <a href="https://theomgdev.github.io/tr/projeler/kentin-hikayeleri/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Çevrimdışı kent rehberi</a></p>
+  <p class="tagline"><a href="https://theomgdev.github.io/tr/" target="_blank" rel="noopener noreferrer">Cahit Karahan</a> · <a href="https://theomgdev.github.io/tr/projeler/kentin-hikayeleri/" target="_blank" rel="noopener noreferrer">Çevrimdışı kent rehberi</a></p>
 </div>
 
 <!-- 2. Loading -->
@@ -335,7 +359,7 @@ button:disabled { opacity: .35; cursor: not-allowed; }
     <button id="btn-copy" class="btn-secondary btn-sm">Metni Kopyala</button>
     <button id="btn-next" class="btn-primary btn-sm" hidden></button>
   </div>
-  <p id="qr-err" class="err"></p>
+  <p id="qr-err" class="err" role="alert"></p>
 </div>
 
 <!-- 4. Scan QR -->
@@ -347,9 +371,9 @@ button:disabled { opacity: .35; cursor: not-allowed; }
     <div class="aim"><div class="aim-box"></div></div>
   </div>
   <canvas id="scan-canvas" hidden></canvas>
-  <p id="scan-err" class="err"></p>
+  <p id="scan-err" class="err" role="alert"></p>
   <div class="or-row">ya da metni yapıştır</div>
-  <textarea id="paste-in" placeholder="Karşı tarafın kopyaladığı metni buraya yapıştır..."></textarea>
+  <textarea id="paste-in" aria-label="Bağlantı metni" placeholder="Karşı tarafın kopyaladığı metni buraya yapıştır..."></textarea>
   <button id="btn-paste" class="btn-secondary btn-sm">Yapıştır ve Devam Et</button>
 </div>
 
@@ -362,10 +386,10 @@ button:disabled { opacity: .35; cursor: not-allowed; }
       <small id="cand-info">bağlantı bilgisi alınıyor…</small>
     </div>
   </div>
-  <div id="messages"></div>
+  <div id="messages" role="log" aria-label="Mesajlar"></div>
   <div class="chat-ftr">
-    <input id="msg-in" type="text" placeholder="Mesaj yaz…" maxlength="4000" autocomplete="off">
-    <button id="send-btn">➤</button>
+    <input id="msg-in" aria-label="Mesaj" type="text" placeholder="Mesaj yaz…" maxlength="4000" autocomplete="off">
+    <button id="send-btn" aria-label="Mesaj gönder">➤</button>
   </div>
 </div>
 
@@ -557,7 +581,7 @@ $('msg-in').addEventListener('keydown', e => { if (e.key === 'Enter') sendMsg();
 // ── Başlatıcı akışı ──────────────────────────────────────
 $('btn-start').onclick = async () => {
   show('s-load');
-  $('load-txt').textContent = 'Offer oluşturuluyor, ICE adresleri toplanıyor…';
+  $('load-txt').textContent = 'Bağlantı kodu hazırlanıyor…';
   newPC();
   wireChannel(pc.createDataChannel('chat', { ordered: true }));
   await pc.setLocalDescription(await pc.createOffer());
@@ -566,9 +590,9 @@ $('btn-start').onclick = async () => {
   await showQR(
     qrData,
     'QR\'ı karşı tarafa göster veya metni kopyala',
-    'Bu veri senin internet adresini içeriyor. Karşı taraf bunu okuyarak seni bulacak.',
+    'Bu kod IP adresini içerebilir. Yalnızca sohbet edeceğin kişiyle paylaş.',
     'Adım 1 / 2',
-    'Karşı Tarafın Cevabını Tara →',
+    'Yanıtı tara veya yapıştır',
     () => startScan(
       'Adım 2 / 2',
       'Karşı tarafın cevap QR\'ını tara veya metni yapıştır',
@@ -588,7 +612,7 @@ $('btn-join').onclick = () =>
     'Başlatanın QR\'ını tara veya metni yapıştır',
     async raw => {
       show('s-load');
-      $('load-txt').textContent = 'Answer oluşturuluyor, ICE adresleri toplanıyor…';
+      $('load-txt').textContent = 'Yanıt kodu hazırlanıyor…';
       try {
         newPC();
         pc.ondatachannel = ({ channel }) => wireChannel(channel);
@@ -598,7 +622,7 @@ $('btn-join').onclick = () =>
         await showQR(
           await encDesc(pc.localDescription),
           'Bu QR\'ı karşı tarafa göster veya metni kopyala',
-          'İçinde senin internet adresin var. Başlatan kişi bunu okuyunca bağlantı kurulur.',
+          'Bu kod IP adresini içerebilir. Yalnızca sohbeti başlatan kişiyle paylaş.',
           'Adım 2 / 2',
           null, null
         );
