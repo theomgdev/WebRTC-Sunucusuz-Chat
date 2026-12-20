@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>P2P Chat · QR kodla WebRTC sohbeti | Cahit Karahan</title>
+<title>P2P Chat · QR kodla WebRTC sohbeti</title>
 <meta name="description" content="İki tarayıcıyı QR kodla veya bağlantı metniyle eşleştir. Hesap açmadan WebRTC üzerinden sohbet et.">
 <meta name="author" content="Cahit Karahan">
-<meta name="theme-color" content="#f8f7f2">
+<meta name="theme-color" content="#0d0f18">
 <link rel="canonical" href="https://theomgdev.github.io/WebRTC-Sunucusuz-Chat/">
-<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="icon" href="mark.svg?v=2" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="P2P Chat · QR kodla WebRTC sohbeti">
@@ -26,16 +26,17 @@
 [hidden] { display: none !important; }
 
 :root {
-  --bg: #f8f7f2;
-  --surface: #fffefa;
-  --surface2: #e9e8e0;
-  --border: #d7d6ce;
-  --accent: #ff4a12;
-  --text: #171715;
-  --text2: #3c3c39;
-  --muted: #50514d;
-  --green: #137443;
-  --red: #af2b12;
+  color-scheme: dark;
+  --bg: #0d0f18;
+  --surface: #161929;
+  --surface2: #252940;
+  --border: #313755;
+  --accent: #a49aff;
+  --text: #f1f3ff;
+  --text2: #c6cce0;
+  --muted: #afb7d4;
+  --green: #4ecdc4;
+  --red: #ff9a99;
 }
 
 body {
@@ -58,7 +59,7 @@ body {
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 32px 28px;
-  box-shadow: 0 12px 32px #38362d0b;
+  box-shadow: 0 12px 32px #04051644;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -117,7 +118,7 @@ hr.sep { width: 100%; border: none; border-top: 1px solid var(--border); }
   flex-shrink: 0;
   width: 26px; height: 26px;
   border-radius: 50%;
-  background: var(--text);
+  background: #483ea6;
   color: #fff;
   font-size: .75rem; font-weight: 700;
   display: flex; align-items: center; justify-content: center;
@@ -142,16 +143,16 @@ button:hover { box-shadow: inset 0 -3px 0 var(--accent); }
 button:active { transform: scale(.985); }
 button:disabled { opacity: .35; cursor: not-allowed; }
 
-.btn-primary   { background: var(--text); color: var(--surface); }
-.btn-secondary { background: transparent; border: 1px solid #76766d; color: var(--text); }
+.btn-primary   { background: var(--accent); color: var(--bg); }
+.btn-secondary { background: transparent; border: 1px solid #69718e; color: var(--text); }
 .btn-sm { padding: 10px 16px; font-size: .85rem; border-radius: 10px; }
 
 /* ── Step badge ── */
 .badge {
   display: inline-flex; align-items: center;
-  background: #ffe9dc;
-  border: 1px solid #ffd0b4;
-  color: #8a2a09;
+  background: #153439;
+  border: 1px solid #285155;
+  color: #7ce9df;
   font-size: .7rem; font-weight: 700;
   text-transform: uppercase; letter-spacing: .07em;
   padding: 5px 12px; border-radius: 20px;
@@ -263,7 +264,7 @@ button:disabled { opacity: .35; cursor: not-allowed; }
   border-radius: 16px; font-size: .92rem; line-height: 1.5;
   word-break: break-word;
 }
-.msg.me   { align-self: flex-end; background: var(--text); color: var(--surface); border-bottom-right-radius: 4px; }
+.msg.me   { align-self: flex-end; background: var(--accent); color: var(--bg); border-bottom-right-radius: 4px; }
 .msg.them { align-self: flex-start; background: var(--surface2); border-bottom-left-radius: 4px; }
 .msg.sys  { align-self: center; color: var(--muted); font-size: .75rem; padding: 3px 0; background: none; }
 .msg-time { font-size: .72rem; opacity: .8; margin-top: 4px; text-align: right; }
@@ -286,7 +287,7 @@ button:disabled { opacity: .35; cursor: not-allowed; }
 #send-btn {
   width: 44px; height: 44px;
   border-radius: 50%; background: var(--accent);
-  color: var(--text); cursor: pointer;
+  color: var(--bg); cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0; font-size: 1rem;
 }
@@ -310,7 +311,7 @@ button:disabled { opacity: .35; cursor: not-allowed; }
 
 <!-- 1. Idle -->
 <div id="s-idle" class="card">
-  <h1 class="logo"><img src="mark.svg" alt="">P2P Chat</h1>
+  <h1 class="logo"><img src="mark.svg?v=2" alt="">P2P Chat</h1>
   <p class="tagline">İki tarayıcıyı eşleştir. Hesap açmadan sohbet et.</p>
   <div class="btn-group">
     <button id="btn-start" class="btn-primary">Sohbet başlat</button>
@@ -339,8 +340,6 @@ button:disabled { opacity: .35; cursor: not-allowed; }
     </div>
   </div>
   <p class="screen-hint">Kodlar IP adresini içerebilir. Yalnızca güvendiğin kişiyle paylaş. WebRTC gerekirse bir TURN sunucusu üzerinden bağlanır.</p>
-  <hr class="sep">
-  <p class="tagline"><a href="https://theomgdev.github.io/tr/" target="_blank" rel="noopener noreferrer">Cahit Karahan</a> · <a href="https://theomgdev.github.io/tr/projeler/kentin-hikayeleri/" target="_blank" rel="noopener noreferrer">Çevrimdışı kent rehberi</a></p>
 </div>
 
 <!-- 2. Loading -->
